@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cost Estimator — Structura Co.</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .estimator-page { padding: 100px 0; }
+    .estimator-hero-strip {
+      background: var(--clr-dark);
+      padding: 80px 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .estimator-hero-strip::before {
+      content: 'ESTIMATE';
+      position: absolute;
+      right: -20px; top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--ff-headline);
+      font-size: 200px;
+      color: rgba(255,255,255,0.03);
+      line-height: 1;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .estimator-hero-content { position: relative; z-index: 1; }
+    .estimator-hero-content h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 300; color: #fff; line-height: 1.15;
+    }
+    .estimator-hero-content h1 em { font-style: normal; color: var(--clr-accent); }
+    .estimator-hero-content p {
+      font-size: 0.95rem; color: rgba(255,255,255,0.55);
+      font-weight: 300; margin-top: 16px; max-width: 480px; line-height: 1.8;
+    }
+    .checkbox-group { display: flex; flex-direction: column; gap: 12px; }
+    .checkbox-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px; border-radius: var(--radius);
+      border: 1.5px solid var(--clr-border);
+      cursor: pointer; transition: var(--transition);
+      background: var(--clr-bg);
+    }
+    .checkbox-item:hover { border-color: var(--clr-accent); background: var(--clr-surface); }
+    .checkbox-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--clr-accent); cursor: pointer; }
+    .checkbox-item label {
+      font-size: 0.88rem; color: var(--clr-dark); font-weight: 400; cursor: pointer; flex: 1;
+    }
+    .checkbox-item span {
+      font-size: 0.78rem; color: var(--clr-muted); font-weight: 300;
+    }
+    .quality-cards {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    }
+    .quality-card {
+      border: 2px solid var(--clr-border); border-radius: var(--radius);
+      padding: 16px; cursor: pointer; transition: var(--transition); text-align: center;
+    }
+    .quality-card:hover, .quality-card.active {
+      border-color: var(--clr-accent); background: rgba(200,169,110,0.06);
+    }
+    .quality-card h4 { font-family: var(--ff-display); font-size: 1.05rem; font-weight: 600; color: var(--clr-dark); }
+    .quality-card p { font-size: 0.75rem; color: var(--clr-muted); font-weight: 300; margin-top: 4px; }
+    .quality-card .price-hint { font-size: 0.78rem; color: var(--clr-accent); font-weight: 600; margin-top: 6px; }
+    .tips-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px;
+    }
+    .tip-card {
+      background: var(--clr-surface); border-radius: var(--radius-lg);
+      padding: 28px; border: 1px solid var(--clr-border);
+      transition: var(--transition);
+    }
+    .tip-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .tip-icon { font-size: 1.8rem; margin-bottom: 14px; }
+    .tip-card h4 { font-family: var(--ff-display); font-size: 1.15rem; font-weight: 600; color: var(--clr-dark); margin-bottom: 8px; }
+    .tip-card p { font-size: 0.84rem; color: var(--clr-muted); font-weight: 300; line-height: 1.6; }
+    .form-section-label {
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      font-weight: 600; color: var(--clr-accent); margin-bottom: 12px; margin-top: 28px;
+      display: block;
+    }
+    .disclaimer {
+      background: rgba(200,169,110,0.08);
+      border: 1px solid rgba(200,169,110,0.25);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-top: 24px;
+      font-size: 0.82rem;
+      color: var(--clr-muted);
+      font-style: italic;
+      line-height: 1.6;
+    }
+    @media (max-width: 1024px) {
+      .estimator-layout { grid-template-columns: 1fr !important; }
+      .tips-grid { grid-template-columns: 1fr; }
+      .quality-cards { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .quality-cards { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar dark-nav">
+  <div class="container navbar-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark logo-mark--light">Structura Co.</span>
+      <span class="logo-sub">Building Beyond</span>
+    </a>
+    <ul class="nav-links nav-links--light">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="materials.html">Materials</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="estimator.html" class="active">Estimator</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+   <span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav">
+  <button class="mobile-nav-close">✕</button>
+  <a href="index.html">Home</a><a href="materials.html">Materials</a>
+  <a href="services.html">Services</a><a href="projects.html">Projects</a>
+  <a href="estimator.html">Estimator</a><a href="contact.html">Contact</a>
+</div>
+
+
+<!-- ESTIMATOR TOOL -->
+<section class="estimator-page">
+  <div class="container">
+    <div class="estimator-layout" style="display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start;">
+
+      <!-- LEFT: Form -->
+      <div class="reveal">
+        <div class="estimator-form-card">
+          <h3>Project Parameters</h3>
+
+          <span class="form-section-label">1. Built-Up Area</span>
+          <div class="range-group">
+            <div class="range-label">
+              <span>Plot / Built-up Area</span>
+              <span class="range-value"><span id="displayArea">1000 sq ft</span></span>
+            </div>
+            <input type="range" id="areaRange" class="estimator-range" min="500" max="10000" step="100" value="1000"
+              data-display="displayArea" data-suffix=" sq ft" />
+            <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--clr-muted);margin-top:6px;">
+              <span>500 sq ft</span><span>10,000 sq ft</span>
+            </div>
+          </div>
+
+          <span class="form-section-label">2. Number of Floors</span>
+          <div class="range-group">
+            <div class="range-label">
+              <span>Floors (G + N)</span>
+              <span class="range-value"><span id="displayFloors">1 floor(s)</span></span>
+            </div>
+            <input type="range" id="floorsRange" class="estimator-range" min="1" max="6" step="1" value="1"
+              data-display="displayFloors" data-suffix=" floor(s)" />
+            <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--clr-muted);margin-top:6px;">
+              <span>G</span><span>G+5</span>
+            </div>
+          </div>
+
+          <span class="form-section-label">3. Construction Quality</span>
+          <div class="form-group" style="margin-top:0;">
+            <select id="qualitySelect" onchange="document.querySelectorAll('.quality-card').forEach(c=>c.classList.remove('active'));document.querySelector('[data-q='+this.value+']').classList.add('active')">
+              <option value="basic">Basic (₹1,800/sq ft)</option>
+              <option value="standard" selected>Standard (₹2,800/sq ft)</option>
+              <option value="premium">Premium (₹4,200/sq ft)</option>
+            </select>
+          </div>
+          <div class="quality-cards" style="margin-top:12px;">
+            <div class="quality-card" data-q="basic" onclick="setQuality('basic')">
+              <h4>Basic</h4>
+              <p>Economy materials, standard finishes</p>
+              <div class="price-hint">₹1,800/sq ft</div>
+            </div>
+            <div class="quality-card active" data-q="standard" onclick="setQuality('standard')">
+              <h4>Standard</h4>
+              <p>Good quality, modern finishes</p>
+              <div class="price-hint">₹2,800/sq ft</div>
+            </div>
+            <div class="quality-card" data-q="premium" onclick="setQuality('premium')">
+              <h4>Premium</h4>
+              <p>Luxury materials & finishes</p>
+              <div class="price-hint">₹4,200/sq ft</div>
+            </div>
+          </div>
+
+          <span class="form-section-label" style="margin-top:28px;">4. Additional Works</span>
+          <div class="checkbox-group">
+            <div class="checkbox-item">
+              <input type="checkbox" id="chk1" onchange="recalc()">
+              <label for="chk1">Compound Wall & Gate</label>
+              <span>+8%</span>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="chk2" onchange="recalc()">
+              <label for="chk2">Landscaping & Garden</label>
+              <span>+5%</span>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="chk3" onchange="recalc()">
+              <label for="chk3">Solar Panels (5kW)</label>
+              <span>+3%</span>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="chk4" onchange="recalc()">
+              <label for="chk4">Home Automation System</label>
+              <span>+6%</span>
+            </div>
+          </div>
+
+          <div class="disclaimer">
+            ⚠️ This is an approximate estimate based on current market rates in Odisha. Actual costs may vary based on specific designs, site conditions, and material choices. Contact us for a precise quotation.
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Result -->
+      <div class="reveal reveal-delay-2">
+        <div class="estimate-result">
+          <h3>Your Estimated Cost</h3>
+          <div class="estimate-breakdown">
+            <div class="estimate-row">
+              <div class="estimate-row-label">Project Scope</div>
+              <div class="estimate-row-value" id="estArea">—</div>
+            </div>
+            <div class="estimate-row">
+              <div class="estimate-row-label">Structural Work</div>
+              <div class="estimate-row-value" id="estStructure">—</div>
+            </div>
+            <div class="estimate-row">
+              <div class="estimate-row-label">Interior Finishing</div>
+              <div class="estimate-row-value" id="estFinishing">—</div>
+            </div>
+            <div class="estimate-row">
+              <div class="estimate-row-label">Plumbing Works</div>
+              <div class="estimate-row-value" id="estPlumbing">—</div>
+            </div>
+            <div class="estimate-row">
+              <div class="estimate-row-label">Electrical Works</div>
+              <div class="estimate-row-value" id="estElectrical">—</div>
+            </div>
+            <div class="estimate-row">
+              <div class="estimate-row-label">Additional Works</div>
+              <div class="estimate-row-value" id="estAddons">₹0</div>
+            </div>
+          </div>
+          <div class="estimate-total">
+            <div class="estimate-total-label">Total Estimate</div>
+            <div class="estimate-total-value" id="estTotal">—</div>
+          </div>
+          <div class="estimate-note">
+            * Includes materials + labour. Excludes land cost, approvals, architect fees, and GST. Rates based on Odisha market (2024).
+          </div>
+          <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:28px;">
+            Get Detailed Quote →
+          </a>
+        </div>
+
+        <!-- EMI Card -->
+        <div style="background:var(--clr-surface);border-radius:var(--radius-lg);padding:28px;margin-top:24px;border:1px solid var(--clr-border);">
+          <div class="tag" style="margin-bottom:10px;">Home Loan EMI Estimate</div>
+          <p style="font-size:0.82rem;color:var(--clr-muted);font-weight:300;margin-bottom:12px;">Based on 75% loan at 8.5% p.a. over 20 years:</p>
+          <div style="font-family:var(--ff-display);font-size:2rem;font-weight:600;color:var(--clr-dark);">
+            ₹<span id="emiAmount">—</span><span style="font-size:1rem;font-weight:300;color:var(--clr-muted)">/month</span>
+          </div>
+          <p style="font-size:0.78rem;color:var(--clr-muted);margin-top:8px;font-weight:300;">*Approximate EMI. Actual rates vary by lender.</p>
+        </div>
+      </div>
+
+    </div>
+
+  
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo"><span class="logo-mark">Structura Co.</span><span class="logo-sub">Building Beyond</span></div><p>A premier construction company delivering excellence since 2006.</p></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Architecture</a></li><li><a href="services.html">Interior</a></li><li><a href="services.html">Plumbing</a></li><li><a href="services.html">Electrical</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a href="materials.html">Materials</a></li><li><a href="estimator.html">Estimator</a></li><li><a href="contact.html">Quote</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Structura Co. All rights reserved.</p>
+      <div class="footer-socials"><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">Facebook</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  function setQuality(val) {
+    document.getElementById('qualitySelect').value = val;
+    document.querySelectorAll('.quality-card').forEach(c => c.classList.remove('active'));
+    document.querySelector('[data-q="' + val + '"]').classList.add('active');
+    recalc();
+  }
+
+  function recalc() {
+    const area    = parseInt(document.getElementById('areaRange').value || 1000);
+    const floors  = parseInt(document.getElementById('floorsRange').value || 1);
+    const quality = document.getElementById('qualitySelect').value || 'standard';
+
+    const rates = { basic: 1800, standard: 2800, premium: 4200 };
+    const rate  = rates[quality];
+
+    const structure  = area * floors * rate;
+    const finishing  = structure * 0.25;
+    const plumbing   = structure * 0.08;
+    const electrical = structure * 0.07;
+
+    let addonPct = 0;
+    if (document.getElementById('chk1').checked) addonPct += 0.08;
+    if (document.getElementById('chk2').checked) addonPct += 0.05;
+    if (document.getElementById('chk3').checked) addonPct += 0.03;
+    if (document.getElementById('chk4').checked) addonPct += 0.06;
+
+    const base   = structure + finishing + plumbing + electrical;
+    const addons = base * addonPct;
+    const total  = base + addons;
+
+    const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+
+    document.getElementById('estArea').textContent = area + ' sq ft × ' + floors + ' floor(s)';
+    document.getElementById('estStructure').textContent  = fmt(structure);
+    document.getElementById('estFinishing').textContent  = fmt(finishing);
+    document.getElementById('estPlumbing').textContent   = fmt(plumbing);
+    document.getElementById('estElectrical').textContent = fmt(electrical);
+    document.getElementById('estAddons').textContent     = fmt(addons);
+    document.getElementById('estTotal').textContent      = fmt(total);
+
+    // EMI: 75% of total, 8.5% p.a., 20 years
+    const principal = total * 0.75;
+    const r = 8.5 / 100 / 12;
+    const n = 240;
+    const emi = principal * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+    document.getElementById('emiAmount').textContent = Math.round(emi).toLocaleString('en-IN');
+  }
+
+  // Hook up ranges
+  document.querySelectorAll('.estimator-range').forEach(range => {
+    range.addEventListener('input', (e) => {
+      const displayId = e.target.dataset.display;
+      const suffix    = e.target.dataset.suffix || '';
+      if (displayId) document.getElementById(displayId).textContent = e.target.value + suffix;
+      recalc();
+    });
+  });
+
+  document.getElementById('qualitySelect').addEventListener('change', recalc);
+  document.addEventListener('DOMContentLoaded', recalc);
+</script>
+</body>
+</html>

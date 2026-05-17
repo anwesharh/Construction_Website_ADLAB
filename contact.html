@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Structura Co.</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .contact-page-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 80px;
+      padding: 100px 0;
+      align-items: start;
+    }
+    .map-placeholder {
+      background: var(--clr-border);
+      border-radius: var(--radius-lg);
+      height: 240px;
+      overflow: hidden;
+      margin-top: 40px;
+      position: relative;
+    }
+    .map-placeholder img { height: 100%; }
+    .map-overlay {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(17,17,17,0.15);
+    }
+    .map-pin {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--clr-accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; box-shadow: 0 4px 20px rgba(200,169,110,0.6);
+      animation: pinBounce 1.5s ease-in-out infinite;
+    }
+    @keyframes pinBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .auth-section {
+      background: var(--clr-dark); padding: 100px 0;
+    }
+    .auth-grid {
+      display: grid; grid-template-columns: 1fr 1.3fr; gap: 80px; align-items: center;
+    }
+    .auth-promo { color: #fff; }
+    .auth-promo h2 {
+      font-family: var(--ff-display); font-size: 3rem; font-weight: 300; line-height: 1.2;
+    }
+    .auth-promo h2 em { color: var(--clr-accent); font-style: normal; }
+    .auth-promo p {
+      font-size: 0.9rem; color: rgba(255,255,255,0.55); font-weight: 300;
+      margin-top: 16px; line-height: 1.8;
+    }
+    .auth-benefits { margin-top: 36px; display: flex; flex-direction: column; gap: 16px; }
+    .auth-benefit {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 0.88rem; color: rgba(255,255,255,0.7);
+    }
+    .auth-benefit-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--clr-accent); flex-shrink: 0;
+    }
+    .auth-card {
+      background: var(--clr-bg); border-radius: var(--radius-lg);
+      padding: 40px; box-shadow: var(--shadow-lg);
+    }
+    .divider {
+      display: flex; align-items: center; gap: 16px;
+      margin: 20px 0; color: var(--clr-muted); font-size: 0.8rem;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--clr-border);
+    }
+    .social-login {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;
+    }
+    .social-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px; border-radius: var(--radius); border: 1.5px solid var(--clr-border);
+      font-size: 0.82rem; font-weight: 500; background: var(--clr-surface);
+      color: var(--clr-dark); cursor: pointer; transition: var(--transition);
+    }
+    .social-btn:hover { border-color: var(--clr-accent); background: var(--clr-accent-light); }
+    .form-link {
+      text-align: center; margin-top: 20px; font-size: 0.84rem; color: var(--clr-muted);
+    }
+    .form-link a { color: var(--clr-accent); font-weight: 600; }
+    @media (max-width: 1024px) {
+      .contact-page-layout { grid-template-columns: 1fr; gap: 48px; }
+      .auth-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar dark-nav">
+  <div class="container navbar-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark logo-mark--light">Structura Co.</span>
+      <span class="logo-sub">Building Beyond</span>
+    </a>
+    <ul class="nav-links nav-links--light">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="materials.html">Materials</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="estimator.html">Estimator</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav">
+  <button class="mobile-nav-close">✕</button>
+  <a href="index.html">Home</a><a href="materials.html">Materials</a>
+  <a href="services.html">Services</a><a href="projects.html">Projects</a>
+  <a href="estimator.html">Estimator</a><a href="contact.html">Contact</a>
+</div>
+
+<!-- CONTACT SECTION -->
+<section>
+  <div class="container">
+    <div class="contact-page-layout">
+
+      <!-- LEFT: Info -->
+      <div class="reveal">
+        <span class="tag">Reach Out</span>
+        <h2 style="font-family:var(--ff-display);font-size:clamp(2rem,4vw,3rem);font-weight:300;color:var(--clr-dark);line-height:1.2;margin-top:8px;">
+          Let's Build<br/><em style="font-style:italic;color:var(--clr-accent)">Something</em> Together
+        </h2>
+        <p style="font-size:0.9rem;color:var(--clr-muted);font-weight:300;margin-top:16px;line-height:1.8;">
+          Whether you're planning a new home, office, or renovation, we're here to help. Reach out and let's turn your vision into reality.
+        </p>
+
+        <div class="contact-details">
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📍</div>
+            <div>
+              <div class="contact-detail-label">Our Office</div>
+              <div class="contact-detail-value">Plot 24, Saheed Nagar,<br/>Bhubaneswar, Odisha — 751007</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📞</div>
+            <div>
+              <div class="contact-detail-label">Phone</div>
+              <div class="contact-detail-value">+91 98765 43210<br/>+91 80123 45678</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">✉️</div>
+            <div>
+              <div class="contact-detail-label">Email</div>
+              <div class="contact-detail-value">hello@structuraco.in<br/>projects@structuraco.in</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">🕐</div>
+            <div>
+              <div class="contact-detail-label">Working Hours</div>
+              <div class="contact-detail-value">Mon – Sat: 9 AM – 7 PM<br/>Sunday: By Appointment</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          <img src="https://www.google.com/maps/vt/data=A5cDIatRkEUN3rFjgDZcmwNoiqNhLjEFlRlxe8aD2tlkg5ZbLuDopqRzmJqIJUvuOaNowEp13FI8diWCNirnvczOKDH1Kbt6TBnn1oXHsSk9uTnXZFTjYZwErVXKnqI6P2ptKqgrr59NCyNBfEwD8Fowf3lECOirau1JKTRb-LR88XybnNdgenynohbw9sh7glxvQObfvVSsJ8KXteQe5EQaOKc7SHz9zsHJaiPKXy5nOD1HmClAU-Sb45VhHw7JHY8h0AMKcDSPEaBmyHcKNw" alt="Office location map" />
+          <div class="map-overlay">
+            <div class="map-pin">📍</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div class="contact-form-card reveal reveal-delay-2">
+        <h3>Send Us a Message</h3>
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" placeholder="Rajesh Kumar" />
+              <div class="form-error" id="nameError"></div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" placeholder="you@email.com" />
+              <div class="form-error" id="emailError"></div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" placeholder="+91 95472 04910" />
+              <div class="form-error" id="phoneError"></div>
+            </div>
+            <div class="form-group">
+              <label for="service">Service Required</label>
+              <select id="service">
+                <option value="">Select a service</option>
+                <option>New Construction</option>
+                <option>Renovation</option>
+                <option>Interior Design</option>
+                <option>Architecture</option>
+                <option>Plumbing</option>
+                <option>Electrical</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Your Message *</label>
+            <textarea id="message" placeholder="Tell us about your project — location, size, budget, timeline..."></textarea>
+            <div class="form-error" id="messageError"></div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;">
+            Send Message →
+          </button>
+          <div class="form-success" id="formSuccess">
+            ✓ Thank you! Your message has been sent. We'll be in touch within 24 hours.
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AUTH SECTION -->
+<section class="auth-section">
+  <div class="container">
+    <div class="auth-grid">
+      <div class="auth-promo reveal">
+        <span class="tag">Client Portal</span>
+        <h2>Track Your<br/><em>Project</em> Online</h2>
+        <p>Sign in or create an account to access real-time project updates, invoices, documents, and communicate directly with your project manager.</p>
+        <div class="auth-benefits">
+          <div class="auth-benefit"><div class="auth-benefit-dot"></div>Real-time construction progress tracking</div>
+          <div class="auth-benefit"><div class="auth-benefit-dot"></div>Digital invoices and payment history</div>
+          <div class="auth-benefit"><div class="auth-benefit-dot"></div>Direct messaging with your project team</div>
+          <div class="auth-benefit"><div class="auth-benefit-dot"></div>Document vault for plans and approvals</div>
+        </div>
+      </div>
+
+      <div class="auth-card reveal reveal-delay-2">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="loginPanel">Sign In</button>
+          <button class="auth-tab" data-tab="signupPanel">Create Account</button>
+        </div>
+
+        <!-- LOGIN -->
+        <div id="loginPanel" class="auth-panel active">
+          <div class="social-login">
+            <button class="social-btn">🔵 Google</button>
+            <button class="social-btn">🔷 LinkedIn</button>
+          </div>
+          <div class="divider">or continue with email</div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="you@email.com" />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" placeholder="Your password" />
+          </div>
+          <div style="text-align:right;margin-bottom:20px;">
+            <a href="#" style="font-size:0.8rem;color:var(--clr-accent);font-weight:500;">Forgot password?</a>
+          </div>
+          <button class="btn btn-dark" style="width:100%;justify-content:center;">Sign In to Portal</button>
+          <div class="form-link">Don't have an account? <a href="#" onclick="document.querySelector('[data-tab=signupPanel]').click()">Create one</a></div>
+        </div>
+
+        <!-- SIGNUP -->
+        <div id="signupPanel" class="auth-panel">
+          <div class="social-login">
+            <button class="social-btn">🔵 Google</button>
+            <button class="social-btn">🔷 LinkedIn</button>
+          </div>
+          <div class="divider">or register with email</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="Rajesh" />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Kumar" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="you@email.com" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 98765 43210" />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" placeholder="Minimum 8 characters" />
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;">Create Account</button>
+          <div class="form-link" style="font-size:0.78rem;margin-top:16px;color:var(--clr-muted);">
+            By registering, you agree to our <a href="#" style="color:var(--clr-accent);">Terms</a> and <a href="#" style="color:var(--clr-accent);">Privacy Policy</a>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo"><span class="logo-mark">Structura Co.</span><span class="logo-sub">Building Beyond</span></div><p>A premier construction company delivering excellence since 2006.</p></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Architecture</a></li><li><a href="services.html">Interior</a></li><li><a href="services.html">Plumbing</a></li><li><a href="services.html">Electrical</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a href="materials.html">Materials</a></li><li><a href="estimator.html">Estimator</a></li><li><a href="contact.html">Quote</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Structura Co. All rights reserved.</p>
+      <div class="footer-socials"><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">Facebook</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
